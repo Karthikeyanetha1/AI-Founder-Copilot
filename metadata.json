@@ -1,0 +1,8 @@
+{
+  "name": "AI Founder Copilot",
+  "description": "An AI-powered startup co-founder that validates ideas, researches competitors, generates financial models, roadmaps, marketing plans, and investor pitch decks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

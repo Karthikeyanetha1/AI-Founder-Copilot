@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - MONGODB_URI=mongodb://mongodb_local:27017/AI_Founder_Copilot
+      - JWT_SECRET=${JWT_SECRET:-aifoundercopilot_developer_codewithk_jwt_secret_9988_key}
+    depends_on:
+      - mongodb_local
+
+  mongodb_local:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:

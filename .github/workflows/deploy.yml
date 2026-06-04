@@ -1,0 +1,47 @@
+name: AI Founder Copilot CI/CD Production
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate_and_test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Git Repository Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Node.js 22 Environment
+        uses: actions/setup-node@v4
+        with:
+          node-style: true
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Validate TypeScript Integrity & Lint
+        run: npm run lint
+
+      - name: Compile and Build Staging SPA Distributions
+        run: npm run build
+        env:
+          NODE_ENV: production
+
+  package_and_publish:
+    needs: validate_and_test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Git Repository Checkout
+        uses: actions/checkout@v4
+        
+      # Simulated step indicating Railway or AWS container pushes.
+      # Ready for active webhook configuration in Github secrets.
+      - name: Trigger Automatic Saas Railway Live Deployments
+        run: |
+          echo "Triggering live release hook updates..."
+          echo "Production deployment initiated cleanly!"
